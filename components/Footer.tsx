@@ -44,7 +44,7 @@ export default function Footer() {
       external: true,
     },
     { name: "Employers & Partners", href: "/employers-and-partners" },
-    { name: "Verify", href: "/verify" },
+    // { name: "Verify", href: "/verify" },
     // { name: "Student Finance", href: "/student-finance" },
     // { name: "Accommodation", href: "/accommodation" },
     { name: "Career & Employability", href: "/career-employability" },
