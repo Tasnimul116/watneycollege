@@ -19,6 +19,7 @@ import AdultCareDiplomaTabs from "../components/AdultCareDiplomaTabs";
 import AdultSocialCareTabs from "../components/AdultSocialCareTabs";
 import GeneralEnglishTabs from "../components/GeneralEnglishTab";
 import axiosInstance from "@/utils/axios";
+import { isIntakeOpen } from "@/lib/intake";
 import { BlinkingDots } from "@/components/blinking-dots";
 
 export default function CourseDetailPage() {
@@ -132,7 +133,7 @@ export default function CourseDetailPage() {
               <h1 className="text-3xl lg:text-4xl font-bold  mb-2">
                 {course.name || course.title}
               </h1>
-              {course.intakeId?.termName && (
+              {isIntakeOpen(course.startDate) && course.intakeId?.termName && (
                 <p className="text-xl font-semibold  mb-4">{course.intakeId.termName}</p>
               )}
 
@@ -348,19 +349,21 @@ export default function CourseDetailPage() {
           <div className="space-y-6">
             <Card className="bg-gradient-to-br from-primary to-primary/80 text-white border-0 shadow-lg">
               <CardContent className="p-6">
-                <div className="bg-white/10 p-6 border-b border-white/10 rounded-md mb-6">
+                <div className="bg-white/10 p-6 border-b border-white/10 rounded-md">
                   <div className="text-white text-sm font-medium mb-1">Tuition Fee</div>
                   <div className="flex items-baseline gap-1">
                     <span className="text-4xl font-bold">£{course.courseFee || "-"}</span>
                   </div>
                   <span className="text-white text-sm">{course.feeDetails || ""}</span>
                 </div>
-                <Button
-                  onClick={() => router.push(`/courses/${course.slug}/${course._id}`)}
-                  className="block w-full bg-white text-primary hover:bg-gray-100 font-semibold h-12 text-lg text-center rounded"
-                >
-                  🚀 Apply Now
-                </Button>
+                {isIntakeOpen(course.startDate) && (
+                  <Button
+                    onClick={() => router.push(`/courses/${course.slug}/${course._id}`)}
+                    className="block w-full mt-6 bg-white text-primary hover:bg-gray-100 font-semibold h-12 text-lg text-center rounded"
+                  >
+                    🚀 Apply Now
+                  </Button>
+                )}
               </CardContent>
             </Card>
 
@@ -394,7 +397,7 @@ export default function CourseDetailPage() {
                     >
                       <h5 className="font-medium text-black">
                         {related.name || related.title}
-                        {related.intakeId?.termName ? (
+                        {isIntakeOpen(related.startDate) && related.intakeId?.termName ? (
                           <span className="ml-1  text-black">- {related.intakeId.termName}</span>
                         ) : null}
                       </h5>

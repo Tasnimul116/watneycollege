@@ -30,6 +30,7 @@ import {
   Tag,
 } from "lucide-react";
 import axiosInstance from "@/utils/axios";
+import { isIntakeOpen } from "@/lib/intake";
 import { DataTablePagination } from "@/components/data-table-pagination";
 import { BlinkingDots } from "@/components/blinking-dots";
 
@@ -221,7 +222,7 @@ export default function CoursesPage() {
                         <CardHeader className="flex-grow">
                           <CardTitle className="text-xl mb-2 group-hover:text-primary transition-colors">
                             {course.name || course.title}
-                            {course.intakeId?.termName && (
+                            {isIntakeOpen(course.startDate) && course.intakeId?.termName && (
                               <span className="block text-sm font-medium text-black mt-1">
                                 {course.intakeId.termName}
                               </span>
