@@ -37,7 +37,7 @@ export async function POST(req: Request) {
       from: `Watney College <${senderEmail}>`,
       // to: "mahitasnimul2@gmail.com",
       to: email,
-      subject: `Thank You for Contacting Watney College`,
+      subject: `Thank You for Contacting Watney College Dubai`,
       html,
     };
 

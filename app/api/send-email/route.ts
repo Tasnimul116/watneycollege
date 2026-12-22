@@ -9,7 +9,7 @@ export async function POST(req: Request) {
 
     // Contact mail goes out from the no-reply mailbox over Google SMTP.
     const senderEmail =
-      process.env.NO_REPLY_EMAIL || "no-reply@watneycollege.co.uk";
+      process.env.NO_REPLY_EMAIL || "";
 
     const transporter = nodemailer.createTransport({
       host: "smtp.gmail.com",

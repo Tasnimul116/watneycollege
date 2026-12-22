@@ -133,6 +133,137 @@ export default function AboutPage() {
           </div>
         </section>
 
+  <section className="py-16 bg-white z-50">
+          <div className="container mx-auto px-4">
+            <motion.div
+              className="text-center mb-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl md:text-4xl font-bold text-black mb-4">
+                Recognized{" "}
+                <span className="text-gradient-watney">Accreditations</span>
+              </h2>
+              <p className="text-black text-lg mx-auto">
+                Our programs are accredited by respected awarding bodies,
+                ensuring quality and global recognition.
+              </p>
+            </motion.div>
+
+            <div className="">
+              <div className="container mx-auto px-4 z-50">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 z-50"
+                >
+                  {[
+                    // {
+                    //   title: "Klaspad",
+                    //   logo: "/klaspad.png",
+                    //   link: "https://system.klaspad.com/login",
+                    //   description:
+                    //     "Klaspad is a leading accreditation body that ensures educational institutions meet high standards of quality and excellence.",
+                    // },
+                    // {
+                    //   title: "ASIC",
+                    //   logo: "/asic.jpeg",
+                    //   link: "https://www.asic.org.uk/",
+                    //   description:
+                    //     "Watney College holds UK Accreditation from ASIC (Accreditation Service for International Schools, Colleges, and Universities).",
+                    // },
+                    // {
+                    //   title: "ESB",
+                    //   logo: "/esb.png",
+                    //   link: "https://esbuk.org/web/",
+                    //   description:
+                    //     "English Speaking Board recognizes institutions that provide industry-relevant skills and qualifications. ESB is an Ofqual-regulated awarding organisation specialising in spoken English qualifications and communication skills.",
+                    // },
+                    // {
+                    //   title: "Focus Award",
+                    //   logo: "/focus-award.png",
+                    //   link: "https://focusawards.org.uk/",
+                    //   description:
+                    //     "Focus Awards is a regulated awarding organisation delivering qualifications in health, social care, business and education sectors. It is regulated by Ofqual in England",
+                    // },
+                    // {
+                    //   title: "NQual",
+                    //   logo: "/nqual.png",
+                    //   link: "https://nqual.com",
+                    //   description:
+                    //     "NQual provides high-quality qualifications and assessments designed to meet the needs of learners and help them achieve their potential, both professionally and personally.",
+                    // },
+                    {
+                      title: "ATHE",
+                      logo: "/SVG.svg",
+                      link: "https://athe.co.uk",
+                      description:
+                        "ATHE is a global awarding organisation regulated by Ofqual and other UK and international regulators since 2011. Working with 220 centres in over 35 countries to complement our strong brand presence in the UK.",
+                    },
+                  ].map((acc, index) => (
+                    <motion.div
+                      key={acc.title}
+                      variants={itemVariants}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.4, delay: index * 0.1 }}
+                      className="flex z-50 border border-gray-200 rounded-xl"
+                    >
+                      <a
+                        href={acc.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex flex-col bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition-all duration-300 w-full h-full"
+                      >
+                        {/* Logo */}
+                        <div className="mb-4 flex h-28 items-center justify-center">
+                          <div
+                            className={`relative ${
+                              acc.title === "ESB" ? "w-64 h-28" : "w-32 h-20"
+                            }`}
+                          >
+                            <Image
+                              src={acc.logo}
+                              alt={`${acc.title} logo`}
+                              fill
+                              className="object-contain"
+                            />
+                          </div>
+                        </div>
+
+                        {/* Title */}
+                        {/* <CardHeader>
+                                  <CardTitle className="text-xl text-watney-blue-primary text-center mb-3">
+                                    {acc.title}
+                                  </CardTitle>
+                                </CardHeader> */}
+
+                        {/* Description */}
+                        <CardContent className="flex-grow">
+                          <CardDescription className="text-black text-base text-center">
+                            {acc.description}
+                          </CardDescription>
+                        </CardContent>
+
+                        {/* Learn More Button */}
+                        <div className="mt-4 flex justify-center">
+                          <Button>
+                            Read More
+                            <ArrowRight className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </a>
+                    </motion.div>
+                  ))}
+                </motion.div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Accreditations */}
         <section className="py-16 bg-white z-50">
           <div className="container mx-auto px-4">

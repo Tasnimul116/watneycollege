@@ -74,7 +74,7 @@ export default function AccreditationPage() {
               <span className="text-watney-blue-primary">Accreditations</span>
             </h1>
             <p className="text-lg text-black leading-relaxed mx-auto">
-              Watney College is proud to be accredited by leading organizations,
+              Watney College, Dubai is proud to be accredited by leading organizations,
               ensuring the quality and recognition of our programs.
             </p>
           </div>
@@ -97,34 +97,34 @@ export default function AccreditationPage() {
                 //   description:
                 //     "Klaspad is a leading accreditation body that ensures educational institutions meet high standards of quality and excellence.",
                 // },
-                {
-                  title: "ASIC",
-                  logo: "/asic.jpeg",
-                  link: "https://www.asic.org.uk/",
-                  description:
-                    "Watney College holds UK Accreditation from ASIC (Accreditation Service for International Schools, Colleges, and Universities).",
-                },
-                {
-                  title: "ESB",
-                  logo: "/esb.png",
-                  link: "https://esbuk.org/web/",
-                  description:
-                    "English Speaking Board recognizes institutions that provide industry-relevant skills and qualifications. ESB is an Ofqual-regulated awarding organisation specialising in spoken English qualifications and communication skills.",
-                },
-                {
-                  title: "Focus Award",
-                  logo: "/focus-award.png",
-                  link: "https://focusawards.org.uk/",
-                  description:
-                    "Focus Awards is a regulated awarding organisation delivering qualifications in health, social care, business and education sectors. It is regulated by Ofqual in England",
-                },
-                {
-                  title: "NQual",
-                  logo: "/nqual.png",
-                  link: " https://www.nqual.co.uk/",
-                  description:
-                    "NQual provides high-quality qualifications and assessments designed to meet the needs of learners and help them achieve their potential, both professionally and personally.",
-                },
+                // {
+                //   title: "ASIC",
+                //   logo: "/asic.jpeg",
+                //   link: "https://www.asic.org.uk/",
+                //   description:
+                //     "Watney College holds UK Accreditation from ASIC (Accreditation Service for International Schools, Colleges, and Universities).",
+                // },
+                // {
+                //   title: "ESB",
+                //   logo: "/esb.png",
+                //   link: "https://esbuk.org/web/",
+                //   description:
+                //     "English Speaking Board recognizes institutions that provide industry-relevant skills and qualifications. ESB is an Ofqual-regulated awarding organisation specialising in spoken English qualifications and communication skills.",
+                // },
+                // {
+                //   title: "Focus Award",
+                //   logo: "/focus-award.png",
+                //   link: "https://focusawards.org.uk/",
+                //   description:
+                //     "Focus Awards is a regulated awarding organisation delivering qualifications in health, social care, business and education sectors. It is regulated by Ofqual in England",
+                // },
+                // {
+                //   title: "NQual",
+                //   logo: "/nqual.png",
+                //   link: " https://www.nqual.co.uk/",
+                //   description:
+                //     "NQual provides high-quality qualifications and assessments designed to meet the needs of learners and help them achieve their potential, both professionally and personally.",
+                // },
                 {
                   title: "ATHE",
                   logo: "/SVG.svg",

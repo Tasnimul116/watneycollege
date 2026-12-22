@@ -17,7 +17,7 @@ import Image from "next/image";
 
 export default function Footer() {
   // Only these Quick Links are clickable; all others are shown as plain text.
-  const activeLinks = ["VLE", "Prospectus 2026/27"];
+  const activeLinks = ["Prospectus 2026/27","Policies"];
 
   const renderLink = (link: { name: string; href: string; external?: boolean }) => {
     if (!activeLinks.includes(link.name)) {
@@ -45,16 +45,16 @@ export default function Footer() {
 
   const academicLinks = [
     { name: "Policies", href: "/policies" },
-    {
-      name: "Access And Participation Statement",
-      href: "/access-and-participation-statement",
-    },
-    { name: "Student Protection Plan", href: "/student-protection-plan" },
-    { name: "Governance and Management", href: "/governance-and-management" },
+    // {
+    //   name: "Access And Participation Statement",
+    //   href: "/access-and-participation-statement",
+    // },
+    // { name: "Student Protection Plan", href: "/student-protection-plan" },
+    // { name: "Governance and Management", href: "/governance-and-management" },
     { name: "Accident and Emergency Support", href: "/accident-and-emergency" },
     { name: "Learner Protection and Support", href: "/prevent-duty-statement" },
-    { name: "Academic Calendar", href: "/academic-calendar" },
-    { name: "Fire Safety", href: "fire-safety-statement" },
+    // { name: "Academic Calendar", href: "/academic-calendar" },
+    // { name: "Fire Safety", href: "fire-safety-statement" },
     // { name: "Student Handbook 2025–26", href: "/policies" },
     // { name: "Student Complaints Procedure", href: "/policies" },
     // {
@@ -70,11 +70,11 @@ export default function Footer() {
       href: "https://vle.watneycollege.co.uk/",
       external: true,
     },
-    { name: "Employers & Partners", href: "/employers-and-partners" },
-    { name: "Verify", href: "/verify" },
+    // { name: "Employers & Partners", href: "/employers-and-partners" },
+    // { name: "Verify", href: "/verify" },
     // { name: "Student Finance", href: "/student-finance" },
     // { name: "Accommodation", href: "/accommodation" },
-    { name: "Career & Employability", href: "/career-employability" },
+    { name: "Jobs", href: "/career-employability" },
     { name: "Prospectus 2026/27", href: "/prospectus" },
     { name: "Careers and Employability", href: "/jobs" },
     // { name: "News & Insights", href: "/news-and-insights" },
