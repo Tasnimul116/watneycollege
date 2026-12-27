@@ -1,6 +1,8 @@
 "use client";
 import { Mail, Phone, MapPin, Clock, Send } from "lucide-react";
 import { Input } from "@/components/ui/input";
+import LocationMap from "@/components/location-map";
+import { COLLEGE_MAP_URL } from "@/lib/location";
 
 import type React from "react";
 
@@ -121,9 +123,14 @@ export default function ContactPage() {
                       <h3 className="text-lg font-bold text-black mb-1">
                         Our Location
                       </h3>
-                      <p className="text-black">
+                      <a
+                        href={COLLEGE_MAP_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-black hover:underline"
+                      >
                         Unit 121, Building B02, Dubai Knowledge Park, Al Bourooj Street, Al Safouh Second, Dubai, UAE
-                      </p>
+                      </a>
                     </div>
                   </div>
                   <div className="flex items-start space-x-4">
@@ -169,6 +176,7 @@ export default function ContactPage() {
                       <p className="text-black">Mon-Fri: 9AM - 6PM</p>
                     </div>
                   </div>
+                  <LocationMap />
                 </div>
               </div>
 

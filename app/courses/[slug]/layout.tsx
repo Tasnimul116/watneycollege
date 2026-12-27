@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { courses } from "../data/courseData";
+import { getProgrammeBySlug } from "../data/programmes";
 
 interface PageProps {
   params: Promise<{ slug: string }>; // params is now a Promise
@@ -11,7 +11,12 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
   const { slug } = params; // Now safe to use
 
   // Find course or fallback
-  const course = courses.find((c) => c.slug === slug) || {
+  const programme = await getProgrammeBySlug(slug);
+  const course = programme ? {
+    title: programme.title,
+    description: programme.overview[0],
+    image: programme.image,
+  } : {
     title: "Courses",
     description:
       "Explore Watney College courses in Business, Technology, Healthcare, and Education. Find the right program for your career and academic goals.",

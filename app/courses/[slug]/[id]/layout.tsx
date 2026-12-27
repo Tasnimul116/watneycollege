@@ -1,3 +1,5 @@
+import UnderDevelopment from "@/components/under-development";
+
 /**
  * Course application forms - the course page itself, the home student form and
  * the international student form. Their placeholders carry example values, so
@@ -5,10 +7,12 @@
  * `.wc-black-placeholder` in app/globals.css - using `display: contents` so it
  * adds no box of its own to the layout.
  */
+// Applications are temporarily disabled. To re-enable, return
+// <div className="wc-black-placeholder">{children}</div> again.
 export default function CourseApplicationLayout({
   children
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="wc-black-placeholder">{children}</div>;
+  return <UnderDevelopment title="Course Applications" />;
 }

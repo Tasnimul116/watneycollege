@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import { COLLEGE_MAP_URL } from "@/lib/location";
 
 export default function Footer() {
   // Only these Quick Links are clickable; all others are shown as plain text.
@@ -169,11 +170,16 @@ export default function Footer() {
               <div className="flex items-start space-x-3 justify-center lg:justify-start">
                 <MapPin className="w-5 h-5 text-white mt-1 flex-shrink-0" />
                 <div>
-                  <p className="text-white text-sm leading-relaxed">
+                  <a
+                    href={COLLEGE_MAP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block text-white text-sm leading-relaxed hover:underline"
+                  >
                     Unit 121, Building B02, Dubai Knowledge Park,
                     <br />
                     Al Bourooj Street, Al Safouh Second, Dubai, UAE
-                  </p>
+                  </a>
                 </div>
               </div>
 

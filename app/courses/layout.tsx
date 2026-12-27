@@ -1,4 +1,3 @@
-import UnderDevelopment from "@/components/under-development";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -44,12 +43,6 @@ export const metadata: Metadata = {
   },
 };
 
-// Section temporarily disabled. To re-enable, return <>{children}</> again.
-export default function Page({ children }: { children: React.ReactNode }) {
-  return (
-    <UnderDevelopment
-      title="Courses"
-      description="Our course catalogue is being updated to give you clear and accurate programme information. Please check back soon."
-    />
-  );
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }

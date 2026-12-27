@@ -9,6 +9,7 @@ import {
   Filter,
   Loader2,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Select,
@@ -19,7 +20,11 @@ import {
 } from "@/components/ui/select";
 import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
-import axiosInstance from "@/utils/axios";
+import {
+  getProgrammeCategories,
+  getProgrammes,
+  type ProgrammeSummary,
+} from "@/app/courses/data/programmes";
 
 export default function Hero() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -27,8 +32,8 @@ export default function Hero() {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [searchFocused, setSearchFocused] = useState(false);
 
-  const [categories, setCategories] = useState<any[]>([]);
-  const [courses, setCourses] = useState<any[]>([]);
+  const [categories, setCategories] = useState<string[]>([]);
+  const [courses, setCourses] = useState<ProgrammeSummary[]>([]);
   const [loading, setLoading] = useState(false);
 
   // Debounce search input to limit API calls
@@ -40,50 +45,33 @@ export default function Hero() {
     return () => clearTimeout(handler);
   }, [searchTerm]);
 
-  // Fetch dynamic categories
   useEffect(() => {
-    const fetchCategories = async () => {
-      try {
-        const res = await axiosInstance.get("/course-categories?status=active");
-        const data = res.data?.data?.result || res.data?.data || [];
-        setCategories(Array.isArray(data) ? data : data.result || []);
-      } catch (err) {
-        console.error("Failed to fetch categories", err);
-        setCategories([]);
-      }
-    };
-    fetchCategories();
+    getProgrammeCategories()
+      .then(setCategories)
+      .catch((err) => console.error("Failed to load categories", err));
   }, []);
 
-  // Fetch dynamic courses matching search term & selected category
+  // Same courses as /courses, narrowed by the search term and category
   useEffect(() => {
-    const fetchCourses = async () => {
-      setLoading(true);
-      try {
-        const params: Record<string, string> = {
-          status: "active",
-        };
-        if (debouncedSearchTerm.trim()) {
-          params.searchTerm = debouncedSearchTerm.trim();
-        }
-        if (selectedCategory !== "all") {
-          params.categoryId = selectedCategory;
-        }
-
-        const res = await axiosInstance.get("/courses", { params });
-        const payload = res.data?.data || {};
-        const resultData = payload.result || payload || [];
-
-        setCourses(Array.isArray(resultData) ? resultData : resultData.result || []);
-      } catch (err) {
-        console.error("Failed to fetch courses", err);
-        setCourses([]);
-      } finally {
-        setLoading(false);
-      }
+    let stale = false;
+    setLoading(true);
+    getProgrammes({
+      search: debouncedSearchTerm,
+      category: selectedCategory === "all" ? "" : selectedCategory,
+    })
+      .then((page) => {
+        if (!stale) setCourses(page.items);
+      })
+      .catch((err) => {
+        console.error("Failed to load courses", err);
+        if (!stale) setCourses([]);
+      })
+      .finally(() => {
+        if (!stale) setLoading(false);
+      });
+    return () => {
+      stale = true;
     };
-
-    fetchCourses();
   }, [debouncedSearchTerm, selectedCategory]);
 
   return (
@@ -162,9 +150,9 @@ export default function Hero() {
 
                 {/* Live Search Results Dropdown */}
                 {(searchTerm !== "" || searchFocused) && (
-                  <div className="absolute z-[1000] w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-32 overflow-auto">
+                  <div className="absolute z-[1000] w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-64 overflow-auto">
                     {loading ? (
-                      <div className="flex items-center justify-center px-4 py-3 text-gray-500 text-sm">
+                      <div className="flex items-center justify-center px-4 py-3 text-black text-sm">
                         <Loader2 className="w-4 h-4 animate-spin mr-2" />
                         Searching courses...
                       </div>
@@ -172,28 +160,32 @@ export default function Hero() {
                       courses.map((course) => (
                         <Link
                           href={`/courses/${course.slug}`}
-                          key={course._id || course.slug}
-                          className="block px-4 py-2.5 hover:bg-gray-100 text-gray-800 border-b border-gray-100 last:border-0 transition-colors"
+                          key={course.slug}
+                          className="flex items-center gap-3 border-b border-watney/10 px-3 py-3 text-left text-black transition-colors last:border-0 hover:bg-watney-blue-light"
                         >
-                         <div className="flex items-center justify-start gap-2">
-  <span className="font-medium text-sm text-gray-900 truncate">
-    {course.name || course.title}
-  </span>
-  {course.intakeId?.termName && (
-    <span className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-watney-blue-primary ring-1 ring-inset ring-blue-700/10 shrink-0">
-      {course.intakeId.termName}
-    </span>
-  )}
-</div>
-                          {course.categoryId?.title && (
-                            <div className="text-xs text-gray-700 mt-0.5">
-                              {course.categoryId.title}
-                            </div>
-                          )}
+                          <Image
+                            src={course.image}
+                            alt=""
+                            width={64}
+                            height={48}
+                            className="h-12 w-16 shrink-0 rounded object-cover"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm font-semibold leading-snug">
+                              {course.title} ({course.credits} Credits)
+                            </span>
+                            <span className="mt-0.5 block text-xs">
+                              {course.category}
+                            </span>
+                          </span>
+                          <ArrowRight
+                            aria-hidden="true"
+                            className="h-4 w-4 shrink-0 text-watney-blue-primary"
+                          />
                         </Link>
                       ))
                     ) : (
-                      <div className="px-4 py-3 text-gray-500 text-sm text-center">
+                      <div className="px-4 py-3 text-black text-sm text-center">
                         No courses found matching your criteria.
                       </div>
                     )}
@@ -212,9 +204,9 @@ export default function Hero() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Categories</SelectItem>
-                  {categories.map((cat: any) => (
-                    <SelectItem key={cat._id} value={cat._id}>
-                      {cat.title}
+                  {categories.map((category) => (
+                    <SelectItem key={category} value={category}>
+                      {category}
                     </SelectItem>
                   ))}
                 </SelectContent>

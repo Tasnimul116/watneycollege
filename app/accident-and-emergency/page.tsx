@@ -14,6 +14,7 @@ import {
   BriefcaseMedical,
   Flame,
 } from "lucide-react";
+import { COLLEGE_MAP_URL } from "@/lib/location";
 
 export default function AccidentAndEmergencyPage() {
   return (
@@ -111,9 +112,14 @@ export default function AccidentAndEmergencyPage() {
                     <h3 className="text-lg font-bold text-black">
                       Watney College
                     </h3>
-                    <p className="text-black">
+                    <a
+                      href={COLLEGE_MAP_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-black hover:underline"
+                    >
                       Unit 121, Building B02, Dubai Knowledge Park, Al Bourooj Street, Al Safouh Second, Dubai, UAE
-                    </p>
+                    </a>
                   </div>
                   <div className="p-4 bg-white rounded-lg border border-gray-200 shadow-sm">
                     <h3 className="text-lg font-bold text-watney-blue-primary flex items-center mb-1">
