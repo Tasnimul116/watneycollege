@@ -65,47 +65,47 @@ const programmes: Programme[] = [
       {
         title: "Business Environment",
         description:
-          "Look at the outside forces that affect a business, including the economy, its industry and the market it competes in.",
+          "Understand the key factors that shape how businesses operate, from economic conditions to industry trends and the wider marketplace.",
       },
       {
         title: "How Business and Organizations Work",
         description:
-          "See how organisations are set up and how departments such as operations, finance and management fit together.",
+          "Learn the basics of how organisations are structured and run, covering core functions like operations, finance, and management.",
       },
       {
         title: "Business Communication",
         description:
-          "Practise the writing, presenting and conversation skills used every day with colleagues and clients.",
+          "Develop essential communication skills for the workplace, including writing, presenting, and interacting professionally with colleagues and clients.",
       },
       {
         title: "Working in Teams",
         description:
-          "Study team roles and group behaviour, and learn how to play a useful part in reaching a shared goal.",
+          "Build the foundational skills to collaborate effectively, understanding team roles, group dynamics, and how to contribute to shared goals.",
       },
       {
         title: "Market Research",
         description:
-          "Find out how to collect information on customers and competitors, and how it supports business decisions.",
+          "Learn how businesses gather and use information about customers and competitors to make informed decisions.",
       },
       {
         title: "Introduction to Financial Controls in Business",
         description:
-          "Cover the basics of budgets, financial records and the routine checks that keep business finances in order.",
+          "Gain a basic understanding of how businesses manage money, covering budgeting, financial records, and everyday financial controls.",
       },
       {
         title: "Leading and Managing People",
         description:
-          "Get to know the main ideas behind leadership and management, and ways to motivate and support a team.",
+          "Explore the fundamentals of leadership and management, including how to motivate, guide, and support a team.",
       },
       {
         title: "Human Resources",
         description:
-          "Follow how organisations recruit, look after and support their staff, and the workplace policies involved.",
+          "Learn the basics of managing people within an organisation, from recruitment to workplace policies and employee wellbeing.",
       },
       {
         title: "Online Marketing",
         description:
-          "Explore how websites, social media and other digital channels are used to reach customers and promote products.",
+          "Understand how businesses use digital channels and social media to reach customers and promote their products or services.",
       },
     ],
     learningOutcomes: [
@@ -117,11 +117,11 @@ const programmes: Programme[] = [
       { title: "Manage People in the Workplace", icon: "people" },
     ],
     eligibility: [
-      "Learners who have recently been in education or training are likely to be eligible if they have completed Grade 10 and an AS (Advanced Subsidiary) level of study, or hold an equivalent qualification.",
+      "Learners who have recently been in education or training are likely to be eligible if they have completed Grade 10 and an AS (advanced subsidiary) level of study or have an equivalent qualification.",
     ],
     admission: {
       intro:
-        "Joining Watney College is straightforward. Our admissions team will support you at each stage, from your application through to enrolment. These are the steps to follow for this programme.",
+        "Starting your journey at Watney College is simple. Our streamlined admission process is designed to guide you from application to enrolment with clarity and support at every step. Follow the steps below to enroll in your preferred programme.",
       steps: [
         "Submit online application",
         "Academic review by admissions team",
@@ -132,7 +132,7 @@ const programmes: Programme[] = [
     },
     assessment: {
       intro:
-        "Assessment covers both theory and practice. Students show what they know about business concepts, communication, teamwork, leadership, marketing and finance by applying it to realistic business situations.",
+        "Students are evaluated through a comprehensive assessment approach designed to test both theoretical and practical understanding of business concepts, communication skills, teamwork, leadership, marketing, and financial awareness in practical business scenarios.",
       pattern: [
         { title: "Exams & Assignments", icon: "exam" },
         { title: "Viva Voce & Presentations", icon: "viva" },
