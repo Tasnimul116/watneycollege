@@ -18,7 +18,7 @@ const sections: SectionLink[] = [
   { id: "outcomes", label: "Learning Outcomes" },
   { id: "eligibility", label: "Eligibility Criteria" },
   { id: "admission", label: "Admission Process" },
-  { id: "assessment", label: "Assessment & Grading" },
+  // { id: "assessment", label: "Assessment & Grading" },
 ];
 
 export default async function CourseDetailPage({
@@ -44,7 +44,7 @@ export default async function CourseDetailPage({
         image={programme.image}
       />
       <AdmissionSection admission={programme.admission} />
-      <AssessmentSection assessment={programme.assessment} />
+      {/* <AssessmentSection assessment={programme.assessment} /> */}
       {/* <QueriesSection title={programme.title} /> */}
     </main>
   );
