@@ -613,8 +613,8 @@ export default function page() {
               </span>
             </motion.div> */}
               <h2 className="text-4xl md:text-5xl font-bold mt-6 mb-4">
-                Student Community &
-                <span className="text-gradient-watney">Engagement </span>
+                Student Community & 
+                <span className="text-gradient-watney"> Engagement </span>
               </h2>
               <p className="text-lg text-black max-w-3xl mx-auto leading-relaxed">
                 Get involved in college life and connect with your peers
