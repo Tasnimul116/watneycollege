@@ -729,6 +729,82 @@ export default function page() {
           </div>
         </section>
 
+        {/* Campus Showcase Section */}
+        <section className="relative py-20 bg-white">
+          <div className="absolute left-80 top-0 w-full h-full bg-[url('/pattern/p7.png')] bg-cover bg-center pointer-events-none z-0"></div>
+          <div className="absolute right-80 top-0 w-full h-full bg-[url('/pattern/p7.png')] bg-cover bg-center pointer-events-none rotate-180 z-0"></div>
+          <div className="container mx-auto px-4 z-10 relative">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6 }}
+              className="mx-auto max-w-6xl"
+            >
+              <div className="text-center mb-12">
+                <h2 className="text-4xl md:text-5xl font-bold mb-4">
+                  Our <span className="text-gradient-watney">Dubai Campus</span>
+                </h2>
+                <p className="text-lg text-black max-w-3xl mx-auto leading-relaxed">
+                  Study at Dubai Knowledge Park, an established centre for
+                  education and professional development in Dubai.
+                </p>
+              </div>
+
+              {/* Photo and visitor details read as one panel */}
+              <div className="overflow-hidden rounded-xl bg-watney shadow-xl">
+                <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2/1]">
+                  <Image
+                    src="/watney-campus.jpg"
+                    alt="Aerial view of the Dubai Knowledge Park campus with its lawns and arched walkways, and the Burj Al Arab in the distance"
+                    fill
+                    sizes="(min-width: 1216px) 1152px, 100vw"
+                    className="object-cover object-top"
+                  />
+                </div>
+
+                <div className="grid gap-6 p-6 text-white md:grid-cols-2 md:p-8 lg:grid-cols-[1fr_auto_auto] lg:gap-12">
+                  <div className="flex items-start gap-4">
+                    <MapPin
+                      aria-hidden="true"
+                      className="mt-1 h-5 w-5 shrink-0 text-watney-blue-accent"
+                    />
+                    <div>
+                      <h3 className="font-semibold">Visit us</h3>
+                      <p className="mt-1 leading-relaxed">
+                        Unit 121, Building B02, Dubai Knowledge Park, Al Bourooj
+                        Street, Al Safouh Second, Dubai, UAE
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-4">
+                    <CalendarDays
+                      aria-hidden="true"
+                      className="mt-1 h-5 w-5 shrink-0 text-watney-blue-accent"
+                    />
+                    <div>
+                      <h3 className="font-semibold">Office hours</h3>
+                      <p className="mt-1 leading-relaxed">Mon-Fri: 9AM - 6PM</p>
+                    </div>
+                  </div>
+
+                  <Button
+                    asChild
+                    size="lg"
+                    className="w-full bg-white text-watney hover:bg-watney-blue-light md:col-span-2 lg:col-span-1 lg:w-auto lg:self-center"
+                  >
+                    <Link href="/contact">
+                      Contact us
+                      <ArrowRight aria-hidden="true" className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
         {/* Testimonials Section */}
         <section className="py-20 relative bg-watney-blue-primary/5">
           <div className="absolute -left-72  top-0 w-full h-full bg-[url('/pattern/p7.png')] bg-cover bg-center pointer-events-none rotate-180   z-0"></div>
